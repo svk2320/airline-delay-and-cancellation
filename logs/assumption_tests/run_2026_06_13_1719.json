@@ -1,0 +1,172 @@
+{
+  "run_date": "2026-06-13T17:19:40.019301",
+  "summary": {
+    "total": 32,
+    "passed": 12,
+    "failed": 1,
+    "warned": 5,
+    "info": 14
+  },
+  "results": [
+    {
+      "test": "Flights outside 2014\u20132018",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "Earliest flight date",
+      "result": "INFO",
+      "value": "2014-01-01"
+    },
+    {
+      "test": "Latest flight date",
+      "result": "INFO",
+      "value": "2018-12-31"
+    },
+    {
+      "test": "Flights with DISTANCE <= 0",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "Flights with DISTANCE > 6000 miles (impossible)",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "Max distance (miles)",
+      "result": "INFO",
+      "value": "4983.0"
+    },
+    {
+      "test": "99th pct distance",
+      "result": "INFO",
+      "value": "2588.0"
+    },
+    {
+      "test": "DEP_DELAY > 1440 min (> 24 hours, suspicious)",
+      "result": "WARN",
+      "value": 250
+    },
+    {
+      "test": "ARR_DELAY > 1440 min (> 24 hours, suspicious)",
+      "result": "WARN",
+      "value": 248
+    },
+    {
+      "test": "DEP_DELAY < -120 min (early by more than 2hrs, suspicious)",
+      "result": "WARN",
+      "value": 14
+    },
+    {
+      "test": "Max DEP_DELAY (min)",
+      "result": "INFO",
+      "value": "2755.0"
+    },
+    {
+      "test": "Min DEP_DELAY (min)",
+      "result": "INFO",
+      "value": "-251.0"
+    },
+    {
+      "test": "Cancelled flights with valid DEP_TIME (should be null)",
+      "result": "WARN",
+      "value": 17030
+    },
+    {
+      "test": "Non-cancelled flights missing DEP_TIME",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "Cancelled flights with CANCELLATION_CODE null",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "Cancellation code not in (A,B,C,D)",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "NULL carrier codes",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "Distinct carrier codes in flights",
+      "result": "INFO",
+      "value": "20"
+    },
+    {
+      "test": "NULL origin airport codes",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "NULL destination airport codes",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "Distinct origin airports",
+      "result": "INFO",
+      "value": "371"
+    },
+    {
+      "test": "CRS_ELAPSED_TIME <= 0",
+      "result": "FAIL",
+      "value": 5
+    },
+    {
+      "test": "ACTUAL_ELAPSED_TIME <= 0 (non-cancelled)",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "Origin airports missing from stg_airports",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "Carrier codes missing from stg_carriers",
+      "result": "PASS",
+      "value": 0
+    },
+    {
+      "test": "Duplicate (FL_DATE, OP_CARRIER, OP_CARRIER_FL_NUM, ORIGIN, DEST)",
+      "result": "WARN",
+      "value": 15
+    },
+    {
+      "test": "Total raw flights",
+      "result": "INFO",
+      "value": "30144615"
+    },
+    {
+      "test": "Cancelled flights",
+      "result": "INFO",
+      "value": "482006.0"
+    },
+    {
+      "test": "Cancellation rate %",
+      "result": "INFO",
+      "value": "1.6"
+    },
+    {
+      "test": "Avg DEP_DELAY (min)",
+      "result": "INFO",
+      "value": "9.74"
+    },
+    {
+      "test": "Avg ARR_DELAY (min)",
+      "result": "INFO",
+      "value": "4.94"
+    },
+    {
+      "test": "Avg DISTANCE (miles)",
+      "result": "INFO",
+      "value": "824.1"
+    }
+  ]
+}

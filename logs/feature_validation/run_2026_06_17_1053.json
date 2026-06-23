@@ -1,0 +1,112 @@
+{
+  "run_date": "2026-06-17T10:53:37.937762",
+  "summary": {
+    "total": 20,
+    "passed": 17,
+    "failed": 0,
+    "warned": 2,
+    "info": 1
+  },
+  "results": [
+    {
+      "test": "All 3 distance buckets present",
+      "result": "PASS",
+      "value": "yes"
+    },
+    {
+      "test": "Null is_on_time among non-cancelled flights",
+      "result": "PASS",
+      "value": "0"
+    },
+    {
+      "test": "dim_weather has rows",
+      "result": "PASS",
+      "value": "566,396"
+    },
+    {
+      "test": "Distinct holidays found in dim_holiday",
+      "result": "PASS",
+      "value": "14"
+    },
+    {
+      "test": "dim_fuel_price has rows",
+      "result": "PASS",
+      "value": "1,255"
+    },
+    {
+      "test": "Years of economic data present",
+      "result": "PASS",
+      "value": "5"
+    },
+    {
+      "test": "mart_cancellation_analysis row count",
+      "result": "PASS",
+      "value": "197,365"
+    },
+    {
+      "test": "mart_weather_impact row count",
+      "result": "PASS",
+      "value": "44,716"
+    },
+    {
+      "test": "mart_airport_performance row count",
+      "result": "PASS",
+      "value": "18,677"
+    },
+    {
+      "test": "mart_airline_performance row count",
+      "result": "PASS",
+      "value": "825"
+    },
+    {
+      "test": "mart_monthly_trends row count",
+      "result": "PASS",
+      "value": "420"
+    },
+    {
+      "test": "mart_distance_analysis row count",
+      "result": "PASS",
+      "value": "196"
+    },
+    {
+      "test": "mart_airline_performance fuel coverage",
+      "result": "PASS",
+      "value": "100.0%"
+    },
+    {
+      "test": "mart_airline_performance economy coverage",
+      "result": "PASS",
+      "value": "100.0%"
+    },
+    {
+      "test": "mart_airport_performance airports covered",
+      "result": "INFO",
+      "value": "371"
+    },
+    {
+      "test": "mart_monthly_trends covers all 60 expected months",
+      "result": "WARN",
+      "value": "420"
+    },
+    {
+      "test": "All 4 weather categories present",
+      "result": "PASS",
+      "value": "4"
+    },
+    {
+      "test": "All 5 cancellation reasons present",
+      "result": "WARN",
+      "value": "4"
+    },
+    {
+      "test": "Both holiday and non-holiday groups present",
+      "result": "PASS",
+      "value": "2"
+    },
+    {
+      "test": "All 3 distance buckets present in mart_distance_analysis",
+      "result": "PASS",
+      "value": "yes"
+    }
+  ]
+}

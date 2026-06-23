@@ -1,0 +1,107 @@
+{
+  "run_date": "2026-06-17T10:53:27.513997",
+  "summary": {
+    "total": 19,
+    "passed": 2,
+    "failed": 1,
+    "warned": 0,
+    "info": 16
+  },
+  "results": [
+    {
+      "test": "raw_flights (before)",
+      "result": "INFO",
+      "value": "30,144,615"
+    },
+    {
+      "test": "Rows removed (DISTANCE <= 0)",
+      "result": "INFO",
+      "value": "0"
+    },
+    {
+      "test": "Rows removed (null elapsed)",
+      "result": "INFO",
+      "value": "35"
+    },
+    {
+      "test": "stg_flights (after, expected)",
+      "result": "INFO",
+      "value": "30,144,580"
+    },
+    {
+      "test": "stg_flights (after, actual)",
+      "result": "INFO",
+      "value": "30,144,575"
+    },
+    {
+      "test": "Expected vs actual stg_flights row count match",
+      "result": "FAIL",
+      "value": "MISMATCH (30,144,580 expected vs 30,144,575 actual)"
+    },
+    {
+      "test": "Rows removed total",
+      "result": "INFO",
+      "value": "40"
+    },
+    {
+      "test": "Retention rate",
+      "result": "INFO",
+      "value": "100.0%"
+    },
+    {
+      "test": "Column renames documented",
+      "result": "INFO",
+      "value": "15"
+    },
+    {
+      "test": "Null handling decisions documented",
+      "result": "INFO",
+      "value": "4"
+    },
+    {
+      "test": "Type casts documented",
+      "result": "INFO",
+      "value": "3"
+    },
+    {
+      "test": "Derived columns documented",
+      "result": "INFO",
+      "value": "1"
+    },
+    {
+      "test": "Carriers in raw lookup",
+      "result": "INFO",
+      "value": "21"
+    },
+    {
+      "test": "Carriers added manually",
+      "result": "INFO",
+      "value": "4 (EV, FL, US, VX \u2014 mergers/acquisitions)"
+    },
+    {
+      "test": "stg_carriers row count",
+      "result": "PASS",
+      "value": "expected 25, actual 25"
+    },
+    {
+      "test": "Airports in raw lookup",
+      "result": "INFO",
+      "value": "379"
+    },
+    {
+      "test": "Airports added manually",
+      "result": "INFO",
+      "value": "16 (small regional airports missing from BTS lookup)"
+    },
+    {
+      "test": "stg_airports row count",
+      "result": "PASS",
+      "value": "expected 395, actual 395"
+    },
+    {
+      "test": "Trailing empty column dropped",
+      "result": "INFO",
+      "value": "Unnamed: 27"
+    }
+  ]
+}
