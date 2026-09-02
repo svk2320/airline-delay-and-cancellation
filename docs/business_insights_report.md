@@ -2,7 +2,7 @@
 
 **Project:** Airline Delay & Cancellation Analytics  
 **Dataset:** US domestic flights, 2014–2018  
-**Notebooks:** 03 Delay Analysis · 04 Airport Analysis · 05 Carrier Analysis · 06 Time Analysis · 07 Statistical Analysis  
+**Notebooks:** 03 Delay Analysis · 04 Airport Analysis · 05 Carrier Analysis · 06 Time Analysis · 07 Statistical Analysis
 
 ---
 
@@ -18,7 +18,7 @@ Before diving into individual questions, three findings recur throughout this an
 
 ## Executive Summary
 
-Analysis of ~31 million US domestic flights (2014–2018) shows that:
+Analysis of ~30.1 million US domestic flights (2014–2018) shows that:
 
 - Approximately 79% of flights arrived within the BTS on-time threshold (≤15 minutes).
 - Delay propagation is the primary driver of arrival delays; departure delay is the strongest predictor of arrival performance.
@@ -42,7 +42,7 @@ Analysis of ~31 million US domestic flights (2014–2018) shows that:
 
 ## Analysis Scope
 
-- **Flights analyzed:** ~31 million
+- **Flights analyzed:** ~30.1 million
 - **Period:** January 2014 – December 2018
 - **Geographic coverage:** US domestic flights only
 - **Excluded records:**
@@ -54,16 +54,16 @@ Analysis of ~31 million US domestic flights (2014–2018) shows that:
 
 ## Key Metrics
 
-| Metric | Value |
-|----------|----------|
-| Flights Analyzed | ~31 Million |
-| On-Time Rate | ~79% |
+| Metric              | Value      |
+| ------------------- | ---------- |
+| Flights Analyzed    | 30,144,615 |
+| On-Time Rate        | ~79%       |
 | Avg Departure Delay | ~10–11 min |
-| Avg Arrival Delay | ~7 min |
-| Cancellation Rate | ~2% |
-| Diversion Rate | ~0.18% |
-| Random Forest MAE | 8.9 min |
-| Random Forest R² | 0.84 |
+| Avg Arrival Delay   | ~7 min     |
+| Cancellation Rate   | ~2%        |
+| Diversion Rate      | ~0.18%     |
+| Random Forest MAE   | 8.9 min    |
+| Random Forest R²    | 0.84       |
 
 ---
 
@@ -79,7 +79,8 @@ Analysis of ~31 million US domestic flights (2014–2018) shows that:
 ---
 
 ## 1. Overall On-Time Performance
-*(Notebook 03 — § 1)*
+
+_(Notebook 03 — § 1)_
 
 **Question:** What is the overall on-time performance across 2014–2018?
 
@@ -90,7 +91,8 @@ Analysis of ~31 million US domestic flights (2014–2018) shows that:
 ---
 
 ## 2. Year-over-Year On-Time Performance
-*(Notebook 03 — § 2)*
+
+_(Notebook 03 — § 2)_
 
 **Question:** How does on-time performance, average delay, and cancellation rate compare year by year from 2014 to 2018?
 
@@ -101,7 +103,8 @@ Analysis of ~31 million US domestic flights (2014–2018) shows that:
 ---
 
 ## 3. What Does the Delay Distribution Look Like?
-*(Notebook 03 — § 5)*
+
+_(Notebook 03 — § 5)_
 
 **Question:** What does the departure delay distribution look like, and where does the 15-minute on-time threshold sit?
 
@@ -112,7 +115,8 @@ Analysis of ~31 million US domestic flights (2014–2018) shows that:
 ---
 
 ## 4. Are Delays Correlated with Economic Conditions?
-*(Notebook 03 — § 6)*
+
+_(Notebook 03 — § 6)_
 
 **Question:** Do macro-economic conditions (fuel price, unemployment) drive delays?
 
@@ -123,7 +127,8 @@ Analysis of ~31 million US domestic flights (2014–2018) shows that:
 ---
 
 ## 5. How Have Delays Trended Year Over Year?
-*(Notebook 03 — § 3 · Notebook 07 — § 3.3–3.4)*
+
+_(Notebook 03 — § 3 · Notebook 07 — § 3.3–3.4)_
 
 **Question:** Are delays getting better or worse over time?
 
@@ -137,19 +142,20 @@ Analysis of ~31 million US domestic flights (2014–2018) shows that:
 ---
 
 ## 6. Which Delay Type Dominates?
-*(Notebook 03 — § 4)*
+
+_(Notebook 03 — § 4)_
 
 **Question:** Which delay type — carrier, weather, NAS, late aircraft — is the biggest driver?
 
 **Finding:** Average delay minutes per type, for delayed flights only:
 
-| Delay Type | Relative Contribution |
-|---|---|
-| Late Aircraft | Highest |
-| Carrier | Second |
-| NAS (National Air System) | Third |
-| Weather | Fourth |
-| Security | Minimal (<1 min average) |
+| Delay Type                | Relative Contribution    |
+| ------------------------- | ------------------------ |
+| Late Aircraft             | Highest                  |
+| Carrier                   | Second                   |
+| NAS (National Air System) | Third                    |
+| Weather                   | Fourth                   |
+| Security                  | Minimal (<1 min average) |
 
 Late aircraft delay and carrier delay together account for the majority of delayed minutes in aggregate.
 
@@ -158,7 +164,8 @@ Late aircraft delay and carrier delay together account for the majority of delay
 ---
 
 ## 7. Seasonal Pattern — Which Months Are Worst?
-*(Notebook 06 — § 1 · Notebook 07 — § 2.5, 3.2)*
+
+_(Notebook 06 — § 1 · Notebook 07 — § 2.5, 3.2)_
 
 **Question:** Which months have the worst delays and cancellations?
 
@@ -167,7 +174,8 @@ Late aircraft delay and carrier delay together account for the majority of delay
 ---
 
 ## 8. Which Day of the Week Is Worst?
-*(Notebook 06 — § 2–3)*
+
+_(Notebook 06 — § 2–3)_
 
 **Question:** Does the day of the week affect delays?
 
@@ -178,7 +186,8 @@ Late aircraft delay and carrier delay together account for the majority of delay
 ---
 
 ## 9. Do Holidays Affect Flight Performance?
-*(Notebook 06 — § 4)*
+
+_(Notebook 06 — § 4)_
 
 **Question:** How do holidays affect delays and cancellations?
 
@@ -189,7 +198,8 @@ Late aircraft delay and carrier delay together account for the majority of delay
 ---
 
 ## 10. What Time of Day Has the Most Delays?
-*(Notebook 06 — § 6)*
+
+_(Notebook 06 — § 6)_
 
 **Question:** Does scheduled departure hour affect delays?
 
@@ -200,24 +210,26 @@ Late aircraft delay and carrier delay together account for the majority of delay
 ---
 
 ## 11. Does Flight Distance Affect Delays?
-*(Notebook 06 — § 5)*
+
+_(Notebook 06 — § 5)_
 
 **Question:** Do longer flights delay more?
 
 **Finding:**
 
-| Distance Bucket | Rule | Avg Arrival Delay | On-Time % |
-|---|---|---|---|
-| SHORT | < 500 miles | Lower | Higher |
-| MEDIUM | 500–1,500 miles | Moderate | Moderate |
-| LONG | > 1,500 miles | Higher | Lower |
+| Distance Bucket | Rule            | Avg Arrival Delay | On-Time % |
+| --------------- | --------------- | ----------------- | --------- |
+| SHORT           | < 500 miles     | Lower             | Higher    |
+| MEDIUM          | 500–1,500 miles | Moderate          | Moderate  |
+| LONG            | > 1,500 miles   | Higher            | Lower     |
 
 **Interpretation:** Longer flights accumulate more delay in absolute minutes but have more opportunity to recover airborne time. Short-haul flights carry less buffer to absorb a delayed departure. The relationship between distance and delay is non-linear — the distance bucket is a meaningful feature for prediction (see Section 21), but the mechanism differs by bucket.
 
 ---
 
 ## 12. Which Airports Have the Worst Departure Delays?
-*(Notebook 04 — § 1, 4)*
+
+_(Notebook 04 — § 1, 4)_
 
 **Question:** Which origin airports have the worst departure delays?
 
@@ -234,7 +246,8 @@ These airports cluster around the Northeast corridor (high airspace congestion) 
 ---
 
 ## 13. Which Airports Have the Best On-Time Performance?
-*(Notebook 04 — § 2)*
+
+_(Notebook 04 — § 2)_
 
 **Question:** Which airports lead on on-time arrival?
 
@@ -251,7 +264,8 @@ High-performing airports tend to be mid-sized facilities with lower congestion a
 ---
 
 ## 14. Which Airports Have the Highest Cancellation Rates?
-*(Notebook 04 — § 3)*
+
+_(Notebook 04 — § 3)_
 
 **Question:** Which airports cancel the most flights?
 
@@ -268,7 +282,8 @@ Some smaller regional airports also show elevated cancellation rates due to limi
 ---
 
 ## 15. Which Routes Are Most Delay-Prone?
-*(Notebook 04 — § 5)*
+
+_(Notebook 04 — § 5)_
 
 **Question:** Which city-pair routes suffer the most delays?
 
@@ -285,18 +300,21 @@ On-time percentage on the worst routes can be 15–20 percentage points below th
 ---
 
 ## 16. Which Airlines Have the Best and Worst On-Time Performance?
-*(Notebook 05 — § 1–2)*
+
+_(Notebook 05 — § 1–2)_
 
 **Question:** Which carriers perform best and worst?
 
 **Finding:** Carrier on-time performance ranked across all flights, 2014–2018:
 
 **Top performers:**
+
 1. Alaska Airlines (AS)
 2. Hawaiian Airlines (HA)
 3. Delta Air Lines (DL)
 
 **Lowest performers:**
+
 1. Frontier Airlines (F9)
 2. Spirit Airlines (NK)
 3. American Eagle / Envoy Air (MQ)
@@ -306,7 +324,8 @@ A one-way ANOVA confirms carrier delay differences are statistically significant
 ---
 
 ## 17. How Does Delay Type Differ by Carrier?
-*(Notebook 05 — § 3)*
+
+_(Notebook 05 — § 3)_
 
 **Question:** Do some airlines have more weather delay vs. carrier delay?
 
@@ -315,7 +334,8 @@ A one-way ANOVA confirms carrier delay differences are statistically significant
 ---
 
 ## 18. Is Cancellation Rate Independent of Carrier?
-*(Notebook 05 — § 4)*
+
+_(Notebook 05 — § 4)_
 
 **Question:** Are cancellation rates driven by the airline, or are they uniform?
 
@@ -326,7 +346,8 @@ A one-way ANOVA confirms carrier delay differences are statistically significant
 ---
 
 ## 19. How Does Carrier Performance Shift Year over Year?
-*(Notebook 05 — § 5)*
+
+_(Notebook 05 — § 5)_
 
 **Question:** Do individual carriers improve or worsen relative to each other across 2014–2018?
 
@@ -337,7 +358,8 @@ A one-way ANOVA confirms carrier delay differences are statistically significant
 ---
 
 ## 20. Do Bigger Airlines Have Better On-Time Performance?
-*(Notebook 05 — § 6)*
+
+_(Notebook 05 — § 6)_
 
 **Question:** Is there a relationship between an airline's total flight volume and its average arrival delay?
 
@@ -348,31 +370,32 @@ A one-way ANOVA confirms carrier delay differences are statistically significant
 ---
 
 ## 21. What Predicts Arrival Delay?
-*(Notebook 07 — § 4)*
+
+_(Notebook 07 — § 4)_
 
 **Question:** Can we predict how late a flight will arrive?
 
 Two models were trained on a sample of 100,000 flights:
 
-| Model | MAE | R² |
-|---|---|---|
-| Linear Regression | 11.8 min | 0.67 |
-| Random Forest (100 trees, max depth 8) | 8.9 min | 0.84 |
+| Model                                  | MAE      | R²   |
+| -------------------------------------- | -------- | ---- |
+| Linear Regression                      | 11.8 min | 0.67 |
+| Random Forest (100 trees, max depth 8) | 8.9 min  | 0.84 |
 
 Random Forest outperforms linear regression on both metrics, as expected given the non-linear relationships in the data.
 
 ### Predictive Feature Importance (Random Forest)
 
-| Rank | Feature | Notes |
-|---|---|---|
-| 1 | `dep_delay_min` | By far the strongest predictor |
-| 2 | `month` | Seasonal effect |
-| 3 | `carrier_code` | Airline operational differences |
-| 4 | `day_of_week` | Schedule pressure accumulation |
-| 5 | `distance_bucket_key` | Route length effect |
-| 6 | `origin_state` | Geographic and weather exposure |
-| 7 | `fuel_price` | Macro signal — weak |
-| 8 | `unemployment` | Macro signal — weak |
+| Rank | Feature               | Notes                           |
+| ---- | --------------------- | ------------------------------- |
+| 1    | `dep_delay_min`       | By far the strongest predictor  |
+| 2    | `month`               | Seasonal effect                 |
+| 3    | `carrier_code`        | Airline operational differences |
+| 4    | `day_of_week`         | Schedule pressure accumulation  |
+| 5    | `distance_bucket_key` | Route length effect             |
+| 6    | `origin_state`        | Geographic and weather exposure |
+| 7    | `fuel_price`          | Macro signal — weak             |
+| 8    | `unemployment`        | Macro signal — weak             |
 
 ### Correlation Analysis (Linear Relationships)
 
@@ -388,22 +411,22 @@ Shapiro-Wilk test on linear regression residuals confirms they are **not normall
 
 ## Statistical Test Summary
 
-| Test | Hypothesis Tested | Sample / Variables | Result | Interpretation |
-|---|---|---|---|---|
-| Pearson correlation | Linear relationship between features and arrival delay | Flight-level data | dep_delay r ≈ very high; macro variables weak | Departure delay dominates; economic variables negligible |
-| One-way ANOVA — carriers | Do carrier delay means differ significantly? | All carriers, 2014–2018 | ✅ p < 0.05 | Carrier means are not equal — carrier identity is a meaningful predictor |
-| Tukey HSD post-hoc | Which specific carrier pairs differ? | Pairs from ANOVA above | Multiple significant pairs identified | Enables carrier-level comparison beyond omnibus test |
-| Chi-square — cancellations | Is cancellation rate independent of carrier? | Carrier × cancel contingency table | ✅ p < 0.05 | Cancellation rate varies significantly by carrier |
-| Welch t-test — holidays | Do holiday flights differ in delay from non-holiday? | 50,000 flight sample | ✅ p < 0.05 | Holiday delays differ significantly (normality not assumed) |
-| Mann-Whitney U — holidays | Non-parametric holiday delay test (preferred) | 50,000 flight sample | ✅ p < 0.05 | Confirms Welch result without normality assumption; preferred given skewed data |
-| One-way ANOVA — months | Do monthly delay means differ significantly? | Monthly groups, all years | ✅ p < 0.05 | Seasonal differences are statistically real, not sampling noise |
-| Augmented Dickey-Fuller | Is the monthly delay series stationary? | 60-month series | ADF = −3.45, p = 0.01 → stationary | Differencing not required before time-series modelling |
-| Linear trend (OLS) | Are delays improving or worsening over 2014–2018? | 60-month series | Slope = +0.012 min/month | Modest upward drift; seasonality dominates |
-| Shapiro-Wilk | Are linear regression residuals normally distributed? | Residuals from LR model | ❌ Not normal | Residuals violate normality assumption; Random Forest preferred for prediction |
+| Test                       | Hypothesis Tested                                      | Sample / Variables                 | Result                                        | Interpretation                                                                  |
+| -------------------------- | ------------------------------------------------------ | ---------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------- |
+| Pearson correlation        | Linear relationship between features and arrival delay | Flight-level data                  | dep_delay r ≈ very high; macro variables weak | Departure delay dominates; economic variables negligible                        |
+| One-way ANOVA — carriers   | Do carrier delay means differ significantly?           | All carriers, 2014–2018            | ✅ p < 0.05                                   | Carrier means are not equal — carrier identity is a meaningful predictor        |
+| Tukey HSD post-hoc         | Which specific carrier pairs differ?                   | Pairs from ANOVA above             | Multiple significant pairs identified         | Enables carrier-level comparison beyond omnibus test                            |
+| Chi-square — cancellations | Is cancellation rate independent of carrier?           | Carrier × cancel contingency table | ✅ p < 0.05                                   | Cancellation rate varies significantly by carrier                               |
+| Welch t-test — holidays    | Do holiday flights differ in delay from non-holiday?   | 50,000 flight sample               | ✅ p < 0.05                                   | Holiday delays differ significantly (normality not assumed)                     |
+| Mann-Whitney U — holidays  | Non-parametric holiday delay test (preferred)          | 50,000 flight sample               | ✅ p < 0.05                                   | Confirms Welch result without normality assumption; preferred given skewed data |
+| One-way ANOVA — months     | Do monthly delay means differ significantly?           | Monthly groups, all years          | ✅ p < 0.05                                   | Seasonal differences are statistically real, not sampling noise                 |
+| Augmented Dickey-Fuller    | Is the monthly delay series stationary?                | 60-month series                    | ADF = −3.45, p = 0.01 → stationary            | Differencing not required before time-series modelling                          |
+| Linear trend (OLS)         | Are delays improving or worsening over 2014–2018?      | 60-month series                    | Slope = +0.012 min/month                      | Modest upward drift; seasonality dominates                                      |
+| Shapiro-Wilk               | Are linear regression residuals normally distributed?  | Residuals from LR model            | ❌ Not normal                                 | Residuals violate normality assumption; Random Forest preferred for prediction  |
 
 All tests used α = 0.05 significance level.
 
-> Due to the large sample size (~31 million flights), even small differences may
+> Due to the large sample size (~30.1 million flights), even small differences may
 > achieve statistical significance. Findings should be interpreted alongside
 > practical effect size and business relevance.
 
@@ -429,4 +452,4 @@ The Random Forest model (MAE = 8.9 min, R² = 0.84) outperforms linear regressio
 
 ---
 
-*Generated from: `03_delay_analysis.ipynb`, `04_airport_analysis.ipynb`, `05_carrier_analysis.ipynb`, `06_time_analysis.ipynb`, `07_statistical_analysis.ipynb`*
+_Generated from: `03_delay_analysis.ipynb`, `04_airport_analysis.ipynb`, `05_carrier_analysis.ipynb`, `06_time_analysis.ipynb`, `07_statistical_analysis.ipynb`_

@@ -153,10 +153,14 @@ All transforms are applied inside `dbt/airline/models/staging/stg_flights.sql`.
 
 | Reason Removed | Rows |
 |---|---|
-| Invalid `CRS_ELAPSED_TIME` | 40 |
+| Invalid `CRS_ELAPSED_TIME` | 35 |
 | Invalid `DISTANCE` | 0 |
+| **Total Removed (accounted for)** | **35** |
+| **Unexplained discrepancy** | **5** |
 | **Total Removed** | **40** |
 | **Retention Rate** | **99.9999%** |
+
+> **Note:** The cleaning audit log (`src/preprocess/clean.py`) expected 30,144,580 rows after cleaning (30,144,615 raw − 40 removed) but found 30,144,575 actual — a 5-row gap not accounted for by any documented filter. See Known Issues below.
 
 ---
 
@@ -224,6 +228,14 @@ Without these additions, referential integrity checks would fail for origin airp
 - **Why:** EIA does not publish prices on weekends or federal holidays. The daily join produces NULLs for those dates.
 - **Impact:** Fuel price coverage is approximately 70–72% of calendar days (weekdays only).
 - **Decision:** By design. NULL fuel price rows should be excluded from any fuel-cost regression or correlation analysis.
+
+---
+
+### ⚠️ Unexplained 5-row discrepancy in stg_flights row count
+- **What:** Expected 30,144,580 rows after cleaning (30,144,615 raw − 40 removed), actual count is 30,144,575 — a 5-row gap.
+- **Why:** Not yet root-caused. Possibly a dbt incremental/dedup edge case or a null-handling interaction not captured in the row-removal audit.
+- **Impact:** Negligible at this scale (0.00002% of the dataset).
+- **Decision:** Flagged and monitored via the automated cleaning audit (`src/preprocess/clean.py`), which explicitly checks expected vs. actual row counts on every run. Does not materially affect any mart-level aggregation.
 
 ---
 

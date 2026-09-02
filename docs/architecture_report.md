@@ -39,7 +39,7 @@
    Feature Validation
    (feature_validation.py)
                  │
-                 ▼                 
+                 ▼
    PostgreSQL
    (serving layer)
                  │
@@ -93,55 +93,55 @@ This project is a full end-to-end data analytics pipeline covering 30M+ US domes
 
 ## Tech Stack
 
-| Layer | Tool | Version | Role |
-|---|---|---|---|
-| Language | Python | 3.11 | Ingestion, generation, preprocessing, export |
-| Warehouse | DuckDB | 1.3.x | Primary OLAP warehouse for all transformation and analysis |
-| Transformation | dbt-core + dbt-duckdb | 1.8.0 | Staging and mart layer |
-| Serving DB | PostgreSQL | 15 | Tableau serving layer |
-| Orchestration | Apache Airflow | 2.10.x | Pipeline DAG |
-| Containerization | Docker + Docker Compose | — | Airflow runtime |
-| Analysis | Jupyter Lab | — | Exploratory and statistical notebooks |
-| Visualization | Tableau Desktop | — | Final dashboard (5 pages) |
-| Environment | Conda | — | Local development |
+| Layer            | Tool                    | Version | Role                                                       |
+| ---------------- | ----------------------- | ------- | ---------------------------------------------------------- |
+| Language         | Python                  | 3.11    | Ingestion, generation, preprocessing, export               |
+| Warehouse        | DuckDB                  | 1.3.x   | Primary OLAP warehouse for all transformation and analysis |
+| Transformation   | dbt-core + dbt-duckdb   | 1.8.0   | Staging and mart layer                                     |
+| Serving DB       | PostgreSQL              | 15      | Tableau serving layer                                      |
+| Orchestration    | Apache Airflow          | 2.10.x  | Pipeline DAG                                               |
+| Containerization | Docker + Docker Compose | —       | Airflow runtime                                            |
+| Analysis         | Jupyter Lab             | —       | Exploratory and statistical notebooks                      |
+| Visualization    | Tableau Desktop         | —       | Final dashboard (5 pages)                                  |
+| Environment      | Conda                   | —       | Local development                                          |
 
 ---
 
 ## Scale
 
-| Metric | Value |
-|---|---|
-| Flight Records | 30.1M |
-| Airports | 395 |
-| Carriers | 25 |
-| Weather Records | 566K |
-| Years Covered | 2014–2018 |
-| Final Fact Rows | ~30M |
-| Mart Tables | 6 |
+| Metric          | Value     |
+| --------------- | --------- |
+| Flight Records  | 30.1M     |
+| Airports        | 395       |
+| Carriers        | 25        |
+| Weather Records | 566K      |
+| Years Covered   | 2014–2018 |
+| Final Fact Rows | ~30M      |
+| Mart Tables     | 6         |
 
 ---
 
 ## Pipeline Performance
 
-| Stage | Runtime |
-|---|---|
-| Ingestion | ~4 min |
-| dbt Build | ~2 min |
-| Export to PostgreSQL | ~1 min |
-| Total Pipeline | ~7 min |
+| Stage                | Runtime |
+| -------------------- | ------- |
+| Ingestion            | ~4 min  |
+| dbt Build            | ~2 min  |
+| Export to PostgreSQL | ~1 min  |
+| Total Pipeline       | ~7 min  |
 
 ---
 
 ## Data Quality Results
 
-| Check | Result |
-|---|---|
-| Null Primary Keys | 0 |
-| Duplicate Flights | 0 |
-| Invalid Distances | 0 |
-| Broken FK References | 0 |
-| dbt Tests Passed | 70 |
-| Assumption Tests | 14 Pass / 6 Warn (all documented) |
+| Check                | Result                            |
+| -------------------- | --------------------------------- |
+| Null Primary Keys    | 0                                 |
+| Duplicate Flights    | 0                                 |
+| Invalid Distances    | 0                                 |
+| Broken FK References | 0                                 |
+| dbt Tests Passed     | 70                                |
+| Assumption Tests     | 14 Pass / 6 Warn (all documented) |
 
 ---
 
@@ -149,12 +149,12 @@ This project is a full end-to-end data analytics pipeline covering 30M+ US domes
 
 The warehouse follows a layered analytics architecture:
 
-| Layer | Tables | Description |
-|---|---|---|
-| Raw Layer | `raw_*` | Raw ingested data — no transformations |
-| Staging Layer | `stg_*` | Cleaned, renamed, type-cast staging views |
-| Dimensional Layer | `dim_*` + `fact_flights` | Star schema — conformed dimensions and flight-level fact table |
-| Presentation Layer | `mart_*` | Pre-aggregated tables optimized for BI consumption |
+| Layer              | Tables                   | Description                                                    |
+| ------------------ | ------------------------ | -------------------------------------------------------------- |
+| Raw Layer          | `raw_*`                  | Raw ingested data — no transformations                         |
+| Staging Layer      | `stg_*`                  | Cleaned, renamed, type-cast staging views                      |
+| Dimensional Layer  | `dim_*` + `fact_flights` | Star schema — conformed dimensions and flight-level fact table |
+| Presentation Layer | `mart_*`                 | Pre-aggregated tables optimized for BI consumption             |
 
 ---
 
@@ -194,18 +194,18 @@ External Sources
 
 ## Data Sources
 
-| Source | Format | Tables Created | Notes |
-|---|---|---|---|
-| Kaggle — BTS On-Time data | CSV (yearly) | raw_flights | 30,144,615 rows across 5 years |
-| Kaggle — Airport lookup | CSV | raw_airports | 379 airports; 16 missing codes added manually in staging |
-| Kaggle — Carrier lookup | CSV | raw_carriers | 21 carriers; 4 missing codes (mergers) added manually |
-| EIA — Jet fuel spot prices | CSV | raw_fuel_prices | 1,255 daily records; aggregated to monthly in dbt |
-| FRED — Unemployment (UNRATE) | CSV | raw_fred_unemployment | 60 monthly records |
-| FRED — CPI (CPIAUCSL) | CSV | raw_fred_cpi | 60 monthly records |
-| FRED — Consumer Sentiment (UMCSENT) | CSV | raw_fred_consumer_sentiment | 60 monthly records |
-| Meteostat bulk data | Parquet (yearly) + JSON.GZ | raw_dim_weather (generated) | 566,396 rows; 320 of 379 airports matched via ICAO mapping |
-| Generated — dim_date.py | CSV | raw_dim_date | 1,826 rows (2014-01-01 → 2018-12-31) |
-| Generated — dim_holiday.py | CSV | raw_dim_holiday | 55 rows (11 US federal holidays × 5 years) |
+| Source                              | Format                     | Tables Created              | Notes                                                      |
+| ----------------------------------- | -------------------------- | --------------------------- | ---------------------------------------------------------- |
+| Kaggle — BTS On-Time data           | CSV (yearly)               | raw_flights                 | 30,144,615 rows across 5 years                             |
+| Kaggle — Airport lookup             | CSV                        | raw_airports                | 395 airports; 16 missing codes added manually in staging   |
+| Kaggle — Carrier lookup             | CSV                        | raw_carriers                | 21 carriers; 4 missing codes (mergers) added manually      |
+| EIA — Jet fuel spot prices          | CSV                        | raw_fuel_prices             | 1,255 daily records; aggregated to monthly in dbt          |
+| FRED — Unemployment (UNRATE)        | CSV                        | raw_fred_unemployment       | 60 monthly records                                         |
+| FRED — CPI (CPIAUCSL)               | CSV                        | raw_fred_cpi                | 60 monthly records                                         |
+| FRED — Consumer Sentiment (UMCSENT) | CSV                        | raw_fred_consumer_sentiment | 60 monthly records                                         |
+| Meteostat bulk data                 | Parquet (yearly) + JSON.GZ | raw_dim_weather (generated) | 566,396 rows; 320 of 395 airports matched via ICAO mapping |
+| Generated — dim_date.py             | CSV                        | raw_dim_date                | 1,826 rows (2014-01-01 → 2018-12-31)                       |
+| Generated — dim_holiday.py          | CSV                        | raw_dim_holiday             | 55 rows (11 US federal holidays × 5 years)                 |
 
 ---
 
@@ -223,22 +223,22 @@ Raw tables follow the naming convention `raw_*`. No transformations happen at th
 
 Three reference dimensions cannot be downloaded directly — they are generated by Python scripts before ingestion:
 
-| Script | Output | Logic |
-|---|---|---|
-| `dim_date.py` | `dim_date.csv` | Generates one row per calendar date 2014–2018 with time parts, week numbers, weekend flag |
-| `dim_holiday.py` | `dim_holiday.csv` | Uses the `holidays` Python library to enumerate US federal holidays per year |
+| Script           | Output            | Logic                                                                                                                                                        |
+| ---------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `dim_date.py`    | `dim_date.csv`    | Generates one row per calendar date 2014–2018 with time parts, week numbers, weekend flag                                                                    |
+| `dim_holiday.py` | `dim_holiday.csv` | Uses the `holidays` Python library to enumerate US federal holidays per year                                                                                 |
 | `dim_weather.py` | `dim_weather.csv` | Reads Meteostat parquet files, maps airport IATA codes to ICAO station IDs (e.g. ATL → KATL), joins with station metadata, outputs daily weather per airport |
 
 IATA → ICAO mapping rules for US airports:
 
-| Region | Prefix | Example |
-|---|---|---|
-| Continental US | K | ATL → KATL |
-| Alaska | PA | ANC → PANC |
-| Hawaii | PH | HNL → PHNL |
-| Puerto Rico | TJ | SJU → TJSJU |
+| Region         | Prefix | Example     |
+| -------------- | ------ | ----------- |
+| Continental US | K      | ATL → KATL  |
+| Alaska         | PA     | ANC → PANC  |
+| Hawaii         | PH     | HNL → PHNL  |
+| Puerto Rico    | TJ     | SJU → TJSJU |
 
-320 of 379 airports were matched via ICAO conversion. The remaining 59 airports are primarily small regional facilities lacking usable Meteostat station mappings and represent less than 2% of total flights. Unmatched airports have NULL weather columns in `fact_flights` after joining.
+320 of 395 airports were matched via ICAO conversion. The remaining 59 airports are primarily small regional facilities lacking usable Meteostat station mappings and represent less than 2% of total flights. Unmatched airports have NULL weather columns in `fact_flights` after joining.
 
 ---
 
@@ -248,22 +248,22 @@ All transformations live in dbt. Python scripts are observability-only (profilin
 
 ### Materialization Strategy
 
-| Layer | Materialization | Reason |
-|---|---|---|
-| Staging | View | No storage cost; always reads from raw tables |
-| Dimensions | Table | Materialized for fast join lookups |
-| fact_flights | Table | 30M rows — must be materialized for query performance |
-| mart_* (aggregated) | Table | Pre-aggregated for Tableau; never flight-level |
+| Layer                 | Materialization | Reason                                                |
+| --------------------- | --------------- | ----------------------------------------------------- |
+| Staging               | View            | No storage cost; always reads from raw tables         |
+| Dimensions            | Table           | Materialized for fast join lookups                    |
+| fact_flights          | Table           | 30M rows — must be materialized for query performance |
+| mart\_\* (aggregated) | Table           | Pre-aggregated for Tableau; never flight-level        |
 
 ### Staging Layer
 
 Three staging models clean and standardize the raw tables. No business logic — only renaming, type casting, filtering, and null handling.
 
-| Model | Source | Key Changes |
-|---|---|---|
-| stg_flights | raw_flights | Renamed all columns to snake_case; cast CANCELLED/DIVERTED to boolean; filtered DISTANCE ≤ 0 and null CRS_ELAPSED_TIME; nulled actual_dep_time for cancelled flights |
-| stg_airports | raw_airports | Renamed columns; added 16 missing regional airports manually |
-| stg_carriers | raw_carriers | Renamed columns; added 4 missing carriers (EV, FL, US, VX — all mergers/acquisitions) |
+| Model        | Source       | Key Changes                                                                                                                                                          |
+| ------------ | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| stg_flights  | raw_flights  | Renamed all columns to snake_case; cast CANCELLED/DIVERTED to boolean; filtered DISTANCE ≤ 0 and null CRS_ELAPSED_TIME; nulled actual_dep_time for cancelled flights |
+| stg_airports | raw_airports | Renamed columns; added 16 missing regional airports manually                                                                                                         |
+| stg_carriers | raw_carriers | Renamed columns; added 4 missing carriers (EV, FL, US, VX — all mergers/acquisitions)                                                                                |
 
 ### Marts Layer — Star Schema
 
@@ -285,35 +285,35 @@ dim_economy     — year + month
 
 **Dimension tables:**
 
-| Model | Rows | Grain | Key |
-|---|---|---|---|
-| dim_airport | 395 | One row per airport | airport_code |
-| dim_carrier | 25 | One row per carrier | carrier_code |
-| dim_date | 1,826 | One row per calendar date | date_key (YYYYMMDD) |
-| dim_distance_bucket | 3 | SHORT / MEDIUM / LONG | distance_bucket_key |
-| dim_holiday | 55 | One row per US federal holiday per year | holiday_key |
-| dim_weather | 566,396 | One row per airport per day | airport_code + date |
-| dim_fuel_price | 1,255 | One row per trading day | date |
-| dim_economy | 60 | One row per month | year + month |
+| Model               | Rows    | Grain                                   | Key                 |
+| ------------------- | ------- | --------------------------------------- | ------------------- |
+| dim_airport         | 395     | One row per airport                     | airport_code        |
+| dim_carrier         | 25      | One row per carrier                     | carrier_code        |
+| dim_date            | 1,826   | One row per calendar date               | date_key (YYYYMMDD) |
+| dim_distance_bucket | 3       | SHORT / MEDIUM / LONG                   | distance_bucket_key |
+| dim_holiday         | 55      | One row per US federal holiday per year | holiday_key         |
+| dim_weather         | 566,396 | One row per airport per day             | airport_code + date |
+| dim_fuel_price      | 1,255   | One row per trading day                 | date                |
+| dim_economy         | 60      | One row per month                       | year + month        |
 
 **Fact table:**
 
-| Model | Rows | Grain | Build Time |
-|---|---|---|---|
+| Model        | Rows | Grain              | Build Time  |
+| ------------ | ---- | ------------------ | ----------- |
 | fact_flights | ~30M | One row per flight | ~79 seconds |
 
 `fact_flights` holds all flight-level metrics and foreign keys to all dimension tables. It does not join enrichment dimensions directly — those joins happen in mart models only.
 
 **Aggregated mart tables (Tableau layer):**
 
-| Model | Grain | Business Question |
-|---|---|---|
-| mart_airline_performance | carrier × year × month | How does each airline perform on delays, cancellations, and on-time rate? |
-| mart_airport_performance | airport × year × month | Which airports have the worst delays and cancellation rates? |
-| mart_monthly_trends | year × month × quarter × day_of_week | How do delays trend over time by month, quarter, and day of week? |
-| mart_weather_impact | airport × year × month × weather_delay_category | How does weather severity affect delays and cancellations? |
-| mart_cancellation_analysis | carrier × airport × year × month × cancellation_reason × is_holiday | Why are flights cancelled — and does the holiday period matter? |
-| mart_distance_analysis | distance_bucket × carrier × year | Do longer flights delay more than shorter ones? |
+| Model                      | Grain                                                               | Business Question                                                         |
+| -------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| mart_airline_performance   | carrier × year × month                                              | How does each airline perform on delays, cancellations, and on-time rate? |
+| mart_airport_performance   | airport × year × month                                              | Which airports have the worst delays and cancellation rates?              |
+| mart_monthly_trends        | year × month × quarter × day_of_week                                | How do delays trend over time by month, quarter, and day of week?         |
+| mart_weather_impact        | airport × year × month × weather_delay_category                     | How does weather severity affect delays and cancellations?                |
+| mart_cancellation_analysis | carrier × airport × year × month × cancellation_reason × is_holiday | Why are flights cancelled — and does the holiday period matter?           |
+| mart_distance_analysis     | distance_bucket × carrier × year                                    | Do longer flights delay more than shorter ones?                           |
 
 `mart_delay_analysis` is a legacy row-level model (~30M rows) retained for lineage traceability. It is not connected to Tableau.
 
@@ -325,12 +325,12 @@ dim_economy     — year + month
 
 **Custom data tests** (`dbt/airline/tests/`):
 
-| Test | Logic |
-|---|---|
-| assert_distance_positive | No rows where distance_miles ≤ 0 |
-| assert_cancelled_no_arr_delay | Cancelled flights have NULL arr_delay |
+| Test                                 | Logic                                                  |
+| ------------------------------------ | ------------------------------------------------------ |
+| assert_distance_positive             | No rows where distance_miles ≤ 0                       |
+| assert_cancelled_no_arr_delay        | Cancelled flights have NULL arr_delay                  |
 | assert_carrier_referential_integrity | All carrier codes in fact_flights exist in dim_carrier |
-| assert_airport_referential_integrity | All origin codes in fact_flights exist in dim_airport |
+| assert_airport_referential_integrity | All origin codes in fact_flights exist in dim_airport  |
 
 ---
 
@@ -374,22 +374,22 @@ The full pipeline runs as a single 4-task DAG:
 ingest → preprocess → dbt_run → export
 ```
 
-| Task | Script | What it does |
-|---|---|---|
-| ingest | src/ingest/load_raw.py | Loads all raw sources into DuckDB |
-| preprocess | src/preprocess/clean.py | Generates before/after audit log |
-| dbt_run | `dbt run` | Builds all staging, dimension, fact, and mart models |
-| export | src/export/export_to_postgres.py | Exports DuckDB mart tables to PostgreSQL |
+| Task       | Script                           | What it does                                         |
+| ---------- | -------------------------------- | ---------------------------------------------------- |
+| ingest     | src/ingest/load_raw.py           | Loads all raw sources into DuckDB                    |
+| preprocess | src/preprocess/clean.py          | Generates before/after audit log                     |
+| dbt_run    | `dbt run`                        | Builds all staging, dimension, fact, and mart models |
+| export     | src/export/export_to_postgres.py | Exports DuckDB mart tables to PostgreSQL             |
 
 Airflow runs inside Docker (custom image built from `Dockerfile`). The DuckDB file, dbt project, and Python source are mounted as volumes into the container — no data is copied into the image itself.
 
 **Docker services:**
 
-| Service | Memory Limit | Purpose |
-|---|---|---|
-| airflow-webserver | 2GB | Airflow UI (port 8080) |
-| airflow-scheduler | 2GB | Executes DAG tasks |
-| postgres (metadata) | 512MB | Airflow internal metadata DB |
+| Service             | Memory Limit | Purpose                      |
+| ------------------- | ------------ | ---------------------------- |
+| airflow-webserver   | 2GB          | Airflow UI (port 8080)       |
+| airflow-scheduler   | 2GB          | Executes DAG tasks           |
+| postgres (metadata) | 512MB        | Airflow internal metadata DB |
 
 The export task connects to a PostgreSQL serving database separate from the Airflow metadata database.
 
@@ -399,12 +399,12 @@ The export task connects to a PostgreSQL serving database separate from the Airf
 
 Five analytical notebooks query DuckDB directly (not PostgreSQL) for performance:
 
-| Notebook | Focus |
-|---|---|
-| 03_delay_analysis.ipynb | YoY delay trends, delay type breakdown, economic correlations |
-| 04_airport_analysis.ipynb | Worst/best airports, state-level performance, delay-prone routes |
-| 05_carrier_analysis.ipynb | Carrier rankings, delay type stacks, YoY trends |
-| 06_time_analysis.ipynb | Monthly/weekly seasonality, holiday effect, distance vs delay |
+| Notebook                      | Focus                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------ |
+| 03_delay_analysis.ipynb       | YoY delay trends, delay type breakdown, economic correlations            |
+| 04_airport_analysis.ipynb     | Worst/best airports, state-level performance, delay-prone routes         |
+| 05_carrier_analysis.ipynb     | Carrier rankings, delay type stacks, YoY trends                          |
+| 06_time_analysis.ipynb        | Monthly/weekly seasonality, holiday effect, distance vs delay            |
 | 07_statistical_analysis.ipynb | ANOVA, chi-square, Mann-Whitney U, time series decomposition, regression |
 
 All notebooks use `duckdb.connect("../data/airline.duckdb")` and query the mart tables.
@@ -430,13 +430,13 @@ mart_monthly_trends (root)
 
 **Dashboard pages:**
 
-| Page | Mart(s) Used |
-|---|---|
-| D1 — Executive Overview | mart_monthly_trends, mart_airline_performance |
-| D2 — Carrier Analysis | mart_airline_performance, mart_cancellation_analysis |
-| D3 — Airport Analysis | mart_airport_performance |
-| D4 — Time Analysis | mart_monthly_trends |
-| D5 — Delay Deep Dive | mart_distance_analysis, mart_cancellation_analysis, mart_weather_impact, mart_monthly_trends |
+| Page                    | Mart(s) Used                                                                                 |
+| ----------------------- | -------------------------------------------------------------------------------------------- |
+| D1 — Executive Overview | mart_monthly_trends, mart_airline_performance                                                |
+| D2 — Carrier Analysis   | mart_airline_performance, mart_cancellation_analysis                                         |
+| D3 — Airport Analysis   | mart_airport_performance                                                                     |
+| D4 — Time Analysis      | mart_monthly_trends                                                                          |
+| D5 — Delay Deep Dive    | mart_distance_analysis, mart_cancellation_analysis, mart_weather_impact, mart_monthly_trends |
 
 Total: 21 sheets across 5 dashboards.
 
